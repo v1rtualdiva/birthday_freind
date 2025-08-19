@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Freind</title>
+  <style>
+    body {
+      background: #1a1a2e;
+      color: white;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: hotpink;
+      margin-top: 30px;
+    }
+    .cake {
+      position: relative;
+      margin: 100px auto;
+      width: 200px;
+      height: 200px;
+    }
+    .layer {
+      background: #ff6f61;
+      border-radius: 10px;
+      margin: 0 auto;
+    }
+    .layer.top {
+      width: 120px;
+      height: 40px;
+    }
+    .layer.middle {
+      width: 160px;
+      height: 50px;
+      margin-top: -10px;
+    }
+    .layer.bottom {
+      width: 200px;
+      height: 60px;
+      margin-top: -10px;
+    }
+    #candles {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+    }
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: yellow;
+      margin: 0 5px;
+      position: relative;
+    }
+    .flame {
+      width: 10px;
+      height: 15px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -15px;
+      left: 0;
+      animation: flicker 0.3s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(1.2); opacity: 0.8; }
+    }
+    #message {
+      display: none;
+      font-size: 24px;
+      margin-top: 40px;
+      color: #ff66cc;
+    }
+    .button {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ff66cc;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: 0;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Puste die Kerzen aus🤪🎉</h1>
+  <div class="cake" id="cake">
+    <div class="layer top"></div>
+    <div class="layer middle"></div>
+    <div class="layer bottom"></div>
+    <div id="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+  </div>
+  <div id="message">Happy Birthday Freind 🔞🔞🔞</div>
+  <button class="button" id="nextButton">Weiter</button>
+
+  <script>
+    const cake = document.getElementById("cake");
+    const flames = document.querySelectorAll(".flame");
+    const message = document.getElementById("message");
+    const nextButton = document.getElementById("nextButton");
+
+    const story = [
+      "Eine kleine Zeitreise✨",
+      "August, 2020 wo wir uns das erstemal getroffen haben. Beide komplett ahnungslos was für eine Bindung da entstehen wird.",
+      "Es gab on off's aber trotzdem haben wir immer wieder zueinander gefunden.",
+      "2022 wo sich das Blatt nochmals komplett gewendet hat und wir unzertrennlich wurden🤞🏼",
+      "Die gute alte Rec Room/Free Fire Zeit😭 die schlaflosen Nächte..",
+      "07.10.2022 das Datum was ich mir überall eingetragen habe (auch mein Sperrbildschirm) ich weiss noch wie aufgeregt ich war und dann noch irgendwo im nirgendwo parkiert habe in der Hoffnung dass das Auto nicht abgeschleppt wird😆",
+      "DÜSSELDORF WIR KOMMEN und zack 📸 einmal geblitzt..📸📸 zweimal geblitzt HAHAHAHHAHAHAHA",
+      "Ahja da war ja noch was mit diesen Typen (der am Handy was zeigen wollte und seine Füsse dann..) und du dann nichtmal warten konntest bis die Pizza etwas abkühlt. ES isT hEisS🍕🍕",
+      "Die ganzen Downfalls und Gedanken wie, werde ich die Prüfungen bestehen? Mathe😟🥶",
+      "Durch Disziplin mit Nachhilfe, Lernen, Gym, trotzdem raus gegangen mit uns Zeit verbracht, hast du es geschafft und machst dein Abi 🤝🏼",
+      "SWEET 16🎉 Dich nochmal gesehen haben zu dürfen war einfach alles für mich.",
+      "Inshallah mit Allahs Segen werden wir weiterhin Erinnerungen machen dürfen🤞🏼"
+    ];
+    let index = 0;
+
+    cake.addEventListener("click", () => {
+      flames.forEach(f => f.style.display = "none");
+      message.style.display = "block";
+      nextButton.style.display = "inline-block";
+      launchConfetti();
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (index < story.length) {
+        message.textContent = story[index];
+        index++;
+      } else {
+        message.textContent = "Memories loading...🦋";
+        nextButton.style.display = "none";
+      }
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.background = randomColor();
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ["#ff0", "#0f0", "#0ff", "#f0f", "#f00", "#00f"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
